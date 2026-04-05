@@ -48,7 +48,7 @@ The system covers two independent compliance domains that share common infrastru
 | CI/CD pipeline and GitHub Actions | [[CI CD]] |
 | Feature prioritization | [[MoSCoW Table]] |
 | Requirements per role | [[User Stories]] |
-| WCAG 2.1 AA compliance | [[Universal Design]] |
+| WCAG 2.1 AA compliance | [[Universal Design (WCAG)]] |
 | Domain terminology | [[Glossary]] |
 
 ## Team
