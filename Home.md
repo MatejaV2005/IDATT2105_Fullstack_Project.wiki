@@ -64,4 +64,4 @@ The system covers two independent compliance domains that share common infrastru
 
 - **Main branch**: production-ready code
 - **Dev branch**: integration branch for feature merges
-- **Feature branches**: one per issue, merged into dev via PR after local conflict resolution and test verification
+- **Feature/Issue branches**: one per issue, merged into dev via PR after local conflict resolution and test verification
