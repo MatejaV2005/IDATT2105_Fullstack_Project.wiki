@@ -1,0 +1,1 @@
+Unit testing, E2E testing, component  testing, CI/CD
