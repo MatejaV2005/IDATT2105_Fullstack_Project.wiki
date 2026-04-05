@@ -32,7 +32,7 @@
 - [[User Stories]]
 
 **Domain**
-- [[IK mat]]
-- [[IK alkohol]]
+- [[IK-mat]]
+- [[IK-alkohol]]
 - [[Universal design (WCAG)]]
 - [[Glossary]]
