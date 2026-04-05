@@ -34,5 +34,5 @@
 **Domain**
 - [[IK-mat]]
 - [[IK-alkohol]]
-- [[Universal Design]]
+- [[Universal design (WCAG)]]
 - [[Glossary]]
