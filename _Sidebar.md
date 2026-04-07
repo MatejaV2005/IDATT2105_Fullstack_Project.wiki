@@ -36,3 +36,6 @@
 - [[IK-alkohol]]
 - [[Universal design (WCAG)]]
 - [[Glossary]]
+
+**AI declaration**
+- [[AI declaration]]
