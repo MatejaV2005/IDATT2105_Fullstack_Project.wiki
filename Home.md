@@ -50,6 +50,7 @@ The system covers two independent compliance domains that share common infrastru
 | Requirements per role | [[User Stories]] |
 | WCAG 2.1 AA compliance | [[Universal Design (WCAG)]] |
 | Domain terminology | [[Glossary]] |
+| AI declaration | [[AI declaration]] |
 
 ## Team
 
