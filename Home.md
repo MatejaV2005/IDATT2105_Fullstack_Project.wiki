@@ -13,7 +13,7 @@ Grimni is multi-tenant, so multiple organizations can use the same platform whil
 | Database | MySQL 8 |
 | Storage | SeaweedFS (S3 API) |
 | Auth | JWT access tokens + httpOnly refresh token cookies |
-| Testing | Vitest, Cypress |
+| Testing | Vitest, Cypress, JUnit |
 | CI/CD | GitHub Actions with JaCoCo coverage enforcement (≥50%) |
 | Containerization | Docker, Docker Compose, nginx reverse proxy |
 ## Compliance areas
