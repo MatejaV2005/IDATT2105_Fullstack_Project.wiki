@@ -18,7 +18,7 @@ The project uses **Spring Boot Test** with **MockMvc** for controller-level test
 
 **JwtAuthFilter mock in `@BeforeEach`** bypasses actual JWT parsing by stubbing `doFilter` to simply call `chain.doFilter`. Authentication is instead controlled through Spring Security's test utilities, giving each test method full control over the caller's identity and role.
 
-**GlobalExceptionHandler** is active during tests and intercepts exceptions thrown by the service layer. Test assertions must match the handler's behavior — for example, `IllegalArgumentException` results in 400, `EntityNotFoundException` results in 404, and `BadCredentialsException` results in 401.
+**GlobalExceptionHandler** is active during tests and intercepts exceptions thrown by the service layer. Test assertions must match the handler's behavior. For example, `IllegalArgumentException` results in 400, `EntityNotFoundException` results in 404, and `BadCredentialsException` results in 401.
 
 ### Utilities
 
@@ -51,7 +51,7 @@ private Authentication authWithRole(String role) {
 
 ### Configuration
 
-Service tests use **`@ExtendWith(MockitoExtension.class)`** instead of loading any Spring context. This is pure unit testing — no HTTP layer, no security, no database. Dependencies are injected via Mockito annotations:
+Service tests use **`@ExtendWith(MockitoExtension.class)`** instead of loading any Spring context. This is pure unit testing; no HTTP layer, no security, no database. Dependencies are injected via Mockito annotations:
 
 - `@Mock` creates mock instances of repositories
 - `@InjectMocks` creates the service under test and injects the mocks into its constructor
@@ -76,7 +76,7 @@ public class OrganizationServiceTest {
 
 ### What Service Tests Validate
 
-**Business logic correctness** — verifying that the service transforms input correctly, applies null-safe partial updates, and returns expected results:
+**Business logic correctness**: verifying that the service transforms input correctly, applies null-safe partial updates, and returns expected results:
 
 ```java
 Organization result = organizationService.updateOrganization(1L, request, 1L);
@@ -84,7 +84,7 @@ assertEquals("New Name", result.getOrgName());
 assertEquals("123 Main St", result.getOrgAddress()); // unchanged, was null in request
 ```
 
-**Tenant scoping** — verifying that the service checks org membership before allowing operations, and throws `EntityNotFoundException` when the user is not a member:
+**Tenant scoping**: verifying that the service checks org membership before allowing operations, and throws `EntityNotFoundException` when the user is not a member:
 
 ```java
 when(orgUserBridgeRepository.findByOrganizationIdAndUserId(1L, 99L))
@@ -94,7 +94,7 @@ assertThrows(EntityNotFoundException.class,
     () -> organizationService.updateOrganization(1L, request, 99L));
 ```
 
-**Side effect verification** — using `ArgumentCaptor` to inspect what was actually saved to the database. This is critical for operations like `createOrganization` where the service creates both an organization and an `OrgUserBridge` with the OWNER role:
+**Side effect verification**: using `ArgumentCaptor` to inspect what was actually saved to the database. This is critical for operations like `createOrganization` where the service creates both an organization and an `OrgUserBridge` with the OWNER role:
 
 ```java
 ArgumentCaptor<OrgUserBridge> bridgeCaptor = ArgumentCaptor.forClass(OrgUserBridge.class);
@@ -103,7 +103,7 @@ OrgUserBridge savedBridge = bridgeCaptor.getValue();
 assertEquals(OrgUserRole.OWNER, savedBridge.getUserRole());
 ```
 
-**Guard clauses** — verifying that when a precondition fails (e.g., user not found), downstream operations never execute:
+**Guard clauses**: verifying that when a precondition fails (e.g., user not found), downstream operations never execute:
 
 ```java
 verify(organizationRepository, never()).save(any());
@@ -112,7 +112,7 @@ verify(orgUserBridgeRepository, never()).save(any());
 
 ### Key Difference from Controller Tests
 
-Controller tests mock the service layer and test HTTP behavior. Service tests mock the repository layer and test business logic. The boundary is clean — each layer is tested in isolation with its dependencies mocked.
+Controller tests mock the service layer and test HTTP behavior. Service tests mock the repository layer and test business logic. The boundary is clean, each layer is tested in isolation with its dependencies mocked.
 
 ---
 
@@ -154,13 +154,13 @@ class PropertyLoadingTest {
 
 ### What Utility Tests Validate
 
-**Token generation** — tokens are non-null, have the correct three-part JWT structure, and are unique per user.
+**Token generation**: tokens are non-null, have the correct three-part JWT structure, and are unique per user.
 
-**Token validation** — fresh tokens pass validation, tampered signatures fail, tokens signed with different keys fail, and random/empty strings fail.
+**Token validation**: fresh tokens pass validation, tampered signatures fail, tokens signed with different keys fail, and random/empty strings fail.
 
-**Claim extraction** — each claim (userId, legalName, role, orgId) is extracted correctly from a valid token, and invalid tokens throw `JwtException` consistently across all extraction methods.
+**Claim extraction**: each claim (userId, legalName, role, orgId) is extracted correctly from a valid token, and invalid tokens throw `JwtException` consistently across all extraction methods.
 
-**Security boundary** — tokens signed by a different `JwtUtil` instance (different secret key) are rejected by both `isTokenValid` and all `extract*` methods, ensuring key isolation.
+**Security boundary**: tokens signed by a different `JwtUtil` instance (different secret key) are rejected by both `isTokenValid` and all `extract*` methods, ensuring key isolation.
 
 ---
 
@@ -191,7 +191,7 @@ OrganizationServiceTest
 
 **Authorization tests are mandatory.** Every endpoint restricted by `@PreAuthorize` has at least one test verifying that unauthorized roles receive 403 and that the service layer is never invoked.
 
-**One assertion focus per test.** Each test method verifies a single behavior — keeping failures easy to diagnose.
+**One assertion focus per test.** Each test method verifies a single behavior: keeping failures easy to diagnose.
 
 **Use `ReflectionTestUtils` for generated IDs.** Entity fields annotated with `@GeneratedValue(strategy = GenerationType.IDENTITY)` have no public setter. `ReflectionTestUtils.setField` bypasses this to set predictable IDs in tests.
 
