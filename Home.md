@@ -36,7 +36,7 @@ Alcohol service compliance based on the Norwegian Alcohol Act and Trondheim muni
 | Run the project locally | [[Getting Started]] |
 | System architecture and layered design | [[Architecture]] |
 | API endpoints and Swagger | [[API documentation]] |
-| Database schema and ER diagram | [[ER diagram]] |
+| Database schema and ER diagram | [[Database]] |
 | JWT authentication and OWASP | [[Security]] |
 | How to run tests and view coverage | [[Testing]] |
 | CI/CD pipeline and GitHub Actions | [[CI CD]] |
