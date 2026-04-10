@@ -33,7 +33,6 @@ Alcohol service compliance based on the Norwegian Alcohol Act and Trondheim muni
 ## Quick links
 | Topic | Page |
 |-------|------|
-| Run the project locally | [[Getting Started]] |
 | System architecture and layered design | [[Architecture]] |
 | API endpoints and Swagger | [[API documentation]] |
 | Database schema and ER diagram | [[Database]] |
