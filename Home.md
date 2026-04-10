@@ -49,7 +49,7 @@ Alcohol service compliance based on the Norwegian Alcohol Act and Trondheim muni
 - Theodor Strøm-Thrane  
 - Mateja Vasic  
 - Benjamin Kvello-Hansen  
-- Aleksander Moltu  
+- Aleksander Emil Moltu  
 ## Repository workflow
 - **Main branch**: production-ready code
 - **Dev branch**: integration branch for merged features
