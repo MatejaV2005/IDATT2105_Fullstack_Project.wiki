@@ -1,3 +1,4 @@
+# Universal design (WCAG)
 ## Overview
 The application follows many of the Universal Design principles and WCAG 2.1 guidelines. This document outlines the accessibility features currently implemented in the application.
 
