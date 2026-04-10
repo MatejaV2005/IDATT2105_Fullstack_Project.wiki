@@ -16,7 +16,7 @@ Include the token in the `Authorization` header:
 Authorization: Bearer <your-jwt-token>
 ```
 
-All authentication endpoints are public and do not require authorization. This also applies to the health endpoint.
+All authentication endpoints are public and do not require authorization. This also applies to the health endopint and the two api documentation endpoints mentioned below.
 
 ## Swagger / OpenAPI
 
