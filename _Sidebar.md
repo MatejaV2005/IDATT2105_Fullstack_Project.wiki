@@ -3,11 +3,7 @@
 
 **Architecture**
 - [[Architecture]]
-  - [[System Design]]
-  - [[Class Diagram]]
-  - [[Domain Model]]
   - [[ER diagram]]
-  - [[Diagrams]]
 
 **API**
 - [[API documentation]]
