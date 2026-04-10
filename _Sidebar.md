@@ -1,9 +1,6 @@
 **Home**
 - [[Home]]
 
-**Getting Started**
-- [[Getting Started]]
-
 **Architecture**
 - [[Architecture]]
   - [[System Design]]
@@ -24,7 +21,6 @@
 **Testing**
 - [[Testing]]
   - [[Unit Testing]]
-  - [[Component testing]]
   - [[CI CD]]
 
 **Planning**
