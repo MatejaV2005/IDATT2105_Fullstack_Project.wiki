@@ -2,7 +2,7 @@
 
 This page explains how to run the project locally for development.
 
-For broader project context, architecture notes, and feature descriptions, see the main `README.md`. This page focuses on the minimum steps needed to get the application up and running.
+For broader project context, architecture notes, and feature descriptions, see the main [README.md](https://github.com/MatejaV2005/IDATT2105_Fullstack_Project/blob/main/README.md). This page focuses on the minimum steps needed to get the application up and running.
 
 ---
 
